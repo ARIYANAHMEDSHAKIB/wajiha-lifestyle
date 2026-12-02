@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wajiha Lifestyle — Premium Boutique &amp; Landing Page</title>
+  <title>Wajiha Lifestyle — Multi-Page Boutique &amp; Editorial Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +74,7 @@
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-teal-100 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-      <a href="#top" onclick="event.preventDefault(); goHomeView();" class="flex items-center gap-2 group shrink-0">
+      <a href="#/home" onclick="event.preventDefault(); goHomeView();" class="flex items-center gap-2 group shrink-0">
         <div class="flex flex-col items-center leading-none select-none">
           <span class="brand-logo-font text-2xl sm:text-[30px] font-bold tracking-tight text-[#0F7C74] -rotate-2">Wajiha</span>
           <span class="brand-logo-font text-[11px] sm:text-xs font-bold tracking-wide text-[#0B5B56] -mt-0.5">Lifestyle</span>
@@ -86,8 +86,8 @@
 
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-semibold text-zinc-800 whitespace-nowrap">
         <button type="button" onclick="goHomeView()" class="hover:text-[#0F7C74] transition cursor-pointer" data-i18n="navHome">Home</button>
-        <button type="button" onclick="jumpToSection('new-arrivals-section')" class="hover:text-[#0F7C74] transition cursor-pointer" data-i18n="navAll">All products</button>
-        <button type="button" onclick="triggerNewArrivalsFilter()" class="hover:text-[#0F7C74] transition cursor-pointer" data-i18n="navNew">New</button>
+        <button type="button" onclick="jumpToHomeSection('new-arrivals-section')" class="hover:text-[#0F7C74] transition cursor-pointer" data-i18n="navAll">All products</button>
+        <button type="button" onclick="jumpToHomeSection('new-arrivals-section')" class="hover:text-[#0F7C74] transition cursor-pointer" data-i18n="navNew">New</button>
         <button type="button" onclick="openLandingPageView()" class="px-3.5 py-1.5 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-zinc-950 font-bold text-xs inline-flex items-center gap-1 shadow-xs transition cursor-pointer">
           <span>★</span>
           <span data-i18n="navLanding">Landing Page</span>
@@ -96,9 +96,9 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="#checkout-section" onclick="ensureStorefrontVisible(); trackPixelEvent('InitiateCheckout', { source: 'header_order' })" class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-zinc-950 font-bold text-xs shadow-xs transition whitespace-nowrap" data-i18n="orderBtn">
+        <button type="button" onclick="goToCheckoutView()" class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#FBBF24] hover:bg-amber-300 text-zinc-950 font-bold text-xs shadow-xs transition whitespace-nowrap cursor-pointer" data-i18n="orderBtn">
           Order
-        </a>
+        </button>
         <button type="button" onclick="focusSearchInput()" aria-label="Search" class="w-9 h-9 rounded-full hover:bg-teal-50 text-zinc-800 flex items-center justify-center transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </button>
@@ -119,10 +119,10 @@
     <div id="mobile-header-strip" class="lg:hidden border-t border-teal-50 bg-[#F2FAF9]/80 px-3 py-1.5 flex items-center gap-2 overflow-x-auto custom-scrollbar text-xs font-semibold text-zinc-800 whitespace-nowrap"></div>
   </header>
 
-  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <!-- ==================== 1. HOME PAGE VIEW ==================== -->
   <main id="storefront-view" class="flex-1">
 
-    <!-- 1. Full-Width Cover Banner Carousel -->
+    <!-- Full-Width Cover Banner Carousel -->
     <section id="top" class="pt-3 sm:pt-4 pb-4 px-3 sm:px-5 lg:px-6 w-full">
       <div class="relative w-full h-[360px] sm:h-[480px] lg:h-[560px] rounded-3xl overflow-hidden border border-teal-200/80 shadow-soft bg-gradient-to-br from-[#0B5B56] via-[#0F7C74] to-[#084743]">
         <div id="hero-slide-content" class="w-full h-full"></div>
@@ -138,12 +138,12 @@
       </div>
     </section>
 
-    <!-- 2. Circular Category Badge Strip -->
+    <!-- Circular Category Badge Strip (Opens Separate Category Page) -->
     <section class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div id="circular-category-strip" class="flex items-start justify-start sm:justify-center gap-6 sm:gap-10 overflow-x-auto pb-2 custom-scrollbar"></div>
     </section>
 
-    <!-- 3. New Arrivals Section -->
+    <!-- New Arrivals Section -->
     <section id="new-arrivals-section" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
@@ -151,7 +151,7 @@
           <p id="new-arrivals-subtext" class="text-xs sm:text-sm text-zinc-500 mt-0.5" data-i18n="newArrivalsSub">Click any piece for color swatches, size &amp; instant COD checkout</p>
         </div>
         <div class="flex items-center gap-2">
-          <input id="search-input" type="text" oninput="renderStorefront()" placeholder="Search dresses, lawn, co-ords..." class="w-44 sm:w-64 px-4 py-2 rounded-full bg-teal-50/70 border border-teal-200 text-xs sm:text-sm focus:outline-none focus:border-[#0F7C74]" />
+          <input id="search-input" type="text" oninput="renderHomePage()" placeholder="Search dresses, lawn, co-ords..." class="w-44 sm:w-64 px-4 py-2 rounded-full bg-teal-50/70 border border-teal-200 text-xs sm:text-sm focus:outline-none focus:border-[#0F7C74]" />
           <button type="button" onclick="scrollNewArrivals(-1)" class="w-10 h-10 rounded-full border border-teal-200 hover:bg-teal-50 text-zinc-800 flex items-center justify-center font-bold cursor-pointer">‹</button>
           <button type="button" onclick="scrollNewArrivals(1)" class="w-10 h-10 rounded-full border border-teal-200 hover:bg-teal-50 text-zinc-800 flex items-center justify-center font-bold cursor-pointer">›</button>
         </div>
@@ -160,12 +160,12 @@
       <div id="new-arrivals-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"></div>
     </section>
 
-    <!-- 4. Serialized Category Showcase Sections -->
+    <!-- Serialized Category Showcase Sections on Home Page -->
     <section id="categories-section" class="py-6 sm:py-10 bg-white">
       <div id="serialized-categories-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14"></div>
     </section>
 
-    <!-- 5. 4-Column Trust Strip -->
+    <!-- 4-Column Trust Strip -->
     <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-teal-100">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="p-5 rounded-2xl bg-[#F2FAF9] border border-teal-100 flex items-start gap-3.5">
@@ -199,7 +199,7 @@
       </div>
     </section>
 
-    <!-- 6. Fixed Global Cash on Delivery Checkout Section -->
+    <!-- Fixed Global Cash on Delivery Checkout Section -->
     <section id="checkout-section" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#F2FAF9]/60 border-t border-teal-100">
       <div class="max-w-7xl mx-auto">
         <div class="mb-6">
@@ -295,19 +295,24 @@
     </section>
   </main>
 
-  <!-- ==================== DEDICATED LANDING PAGE VIEW ==================== -->
+  <!-- ==================== 2. SEPARATE CATEGORY PAGE VIEW ==================== -->
+  <section id="category-page-view" class="hidden flex-1 bg-white">
+    <div id="category-page-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10"></div>
+  </section>
+
+  <!-- ==================== 3. DEDICATED LANDING PAGE VIEW ==================== -->
   <section id="landing-page-view" class="hidden flex-1 bg-white">
     <div id="landing-page-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12"></div>
   </section>
 
-  <!-- ==================== NO-CODE ADMIN PANEL VIEW ==================== -->
+  <!-- ==================== 4. NO-CODE ADMIN PANEL VIEW ==================== -->
   <section id="admin-view" class="hidden flex-1 bg-[#F2FAF9] py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-3xl bg-[#0B5B56] text-white p-6 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-soft">
         <div>
           <span class="px-3 py-1 rounded-full bg-white/15 text-teal-100 text-xs font-bold">No-Code Control Center</span>
           <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Wajiha Lifestyle — Admin Dashboard</h1>
-          <p class="text-xs sm:text-sm text-teal-100 mt-1">Manage landing page, products, photos, popups &amp; categories, check orders &amp; control delivery charges.</p>
+          <p class="text-xs sm:text-sm text-teal-100 mt-1">Edit Home Page, Banners, Landing Page, Categories &amp; Product Serial order.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="toggleAdminView()" class="px-4 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs cursor-pointer">← Back to Storefront</button>
@@ -351,7 +356,7 @@
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-950 mb-3">SERVICES AND POLICIES</h4>
         <ul class="space-y-2 text-xs text-zinc-600">
           <li><button type="button" onclick="openLandingPageView()" class="hover:text-[#0F7C74] cursor-pointer">Special Landing Page</button></li>
-          <li><a href="#checkout-section" onclick="ensureStorefrontVisible()" class="hover:text-[#0F7C74]">Track order / Checkout</a></li>
+          <li><button type="button" onclick="goToCheckoutView()" class="hover:text-[#0F7C74] cursor-pointer">Track order / Checkout</button></li>
           <li><button type="button" onclick="openInfoModal('dataprotection')" class="hover:text-[#0F7C74] cursor-pointer">Customer Data Protection</button></li>
           <li><button type="button" onclick="openInfoModal('refund')" class="hover:text-[#0F7C74] cursor-pointer">Return and Refund Policy</button></li>
         </ul>
@@ -366,9 +371,9 @@
     <div class="max-w-7xl mx-auto pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
       <div>© 2026 Wajiha Lifestyle. All rights reserved.</div>
       <div class="flex items-center gap-2">
-        <a href="#checkout-section" onclick="ensureStorefrontVisible()" class="px-4 py-2 rounded-full bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs shadow-soft transition">
+        <button type="button" onclick="goToCheckoutView()" class="px-4 py-2 rounded-full bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs shadow-soft transition cursor-pointer">
           Cash on delivery
-        </a>
+        </button>
       </div>
     </div>
   </footer>
@@ -398,7 +403,7 @@
           <span>Subtotal</span>
           <span id="drawer-subtotal" class="text-[#0F7C74]">৳0</span>
         </div>
-        <button type="button" onclick="closeCartDrawer(); ensureStorefrontVisible(); document.getElementById('checkout-section').scrollIntoView({behavior:'smooth'});" class="w-full py-3.5 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-sm cursor-pointer">
+        <button type="button" onclick="closeCartDrawer(); goToCheckoutView();" class="w-full py-3.5 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-sm cursor-pointer">
           Proceed to COD Checkout
         </button>
       </div>
@@ -422,16 +427,17 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'wajiha_lifestyle_landing_v8';
+    const STORAGE_KEY = 'wajiha_lifestyle_multiview_v9';
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
     let currentLang = 'en';
-    let activeCategoryFilter = 'ALL';
+    let activePageMode = 'home'; // 'home' | 'category' | 'landing' | 'admin'
+    let activeCategoryPageId = null;
     let activeHeroSlide = 0;
     let activeModalVariantIdx = 0;
     let activeModalSize = 'M';
     let appliedCoupon = null;
-    let currentAdminTab = 'landing';
+    let currentAdminTab = 'home_editor';
     let newProdImageData = '';
     let pendingHeroCoverData = '';
     let pendingProdUploads = {};
@@ -605,6 +611,7 @@
         categories: [
           {
             id: 'cat-3-piece',
+            slug: '3-piece',
             name: '3-Piece',
             description: 'Embroidered kamiz, salwar & dupatta sets crafted for everyday elegance and festive grace.',
             serial: 1,
@@ -613,6 +620,7 @@
           },
           {
             id: 'cat-2-piece',
+            slug: '2-piece',
             name: '2-Piece',
             description: 'Breezy two-piece ensembles with matching bottoms for effortless daily wear.',
             serial: 2,
@@ -621,6 +629,7 @@
           },
           {
             id: 'cat-1-piece',
+            slug: '1-piece',
             name: '1-Piece',
             description: 'Statement tunics, long kurtis & chic single-piece silhouettes.',
             serial: 3,
@@ -629,6 +638,7 @@
           },
           {
             id: 'cat-coord-set',
+            slug: 'co-ord-set',
             name: 'Co-ord Set',
             description: 'Modern coordinated top & trouser sets tailored for clean contemporary styling.',
             serial: 4,
@@ -637,6 +647,7 @@
           },
           {
             id: 'cat-festive-wear',
+            slug: 'festive-wear',
             name: 'Festive Wear',
             description: 'Rich textures, delicate threadwork & occasion-ready outfits for celebrations.',
             serial: 5,
@@ -662,70 +673,6 @@
             ]
           },
           {
-            id: 'prod-festive-royal',
-            name: 'Royal Festive Designer 3-Piece',
-            categoryId: 'cat-festive-wear',
-            serial: 1,
-            price: 3250,
-            oldPrice: 3650,
-            stock: 19,
-            soldCount: 41,
-            description: 'Occasion-ready outfit with detailed motifs and graceful drape.',
-            upsellId: 'prod-2p-lawn',
-            upsellOfferText: 'Add with ৳150 off!',
-            variants: [
-              { colorName: 'Royal Crimson', swatchHex: '#B91C1C', size: 'M, L, XL', imageUrl: 'dress-11.jpg', svg: createDressSvg('#B91C1C', '#FEF3C7', 'DRESS-11') }
-            ]
-          },
-          {
-            id: 'prod-2p-lawn',
-            name: 'Sapphire Breeze 2-Piece Set',
-            categoryId: 'cat-2-piece',
-            serial: 1,
-            price: 1850,
-            oldPrice: 2100,
-            stock: 30,
-            soldCount: 29,
-            description: 'Lightweight 2-piece set designed for comfortable all-day wear.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Sapphire Blue', swatchHex: '#0284C7', size: 'M, L, XL', imageUrl: 'dress-2.jpg', svg: createDressSvg('#0284C7', '#E0F2FE', '2-PIECE 06') }
-            ]
-          },
-          {
-            id: 'prod-coord-botanical',
-            name: 'Botanical Edit Co-ord Set',
-            categoryId: 'cat-coord-set',
-            serial: 1,
-            price: 2150,
-            oldPrice: 2450,
-            stock: 22,
-            soldCount: 37,
-            description: 'Coordinated top & trouser set with clean modern tailoring.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Beige & Collar', swatchHex: '#D6C7B2', size: 'M, L, XL', imageUrl: 'dress-4.jpg', svg: createDressSvg('#D6C7B2', '#F0FDFA', 'DRESS-4') }
-            ]
-          },
-          {
-            id: 'prod-1p-pastel',
-            name: 'Pastel Muse 1-Piece Tunic',
-            categoryId: 'cat-1-piece',
-            serial: 1,
-            price: 1550,
-            oldPrice: 1790,
-            stock: 20,
-            soldCount: 26,
-            description: 'Easy single-piece tunic with soft fall and refined finish.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Deep Teal', swatchHex: '#0B5B56', size: 'M, L, XL', imageUrl: 'dress-3.jpg', svg: createDressSvg('#0B5B56', '#FEF3C7', '1-PIECE 08') }
-            ]
-          },
-          {
             id: 'prod-3p-garden',
             name: 'Ivory Blue Embroidered 3-Piece',
             categoryId: 'cat-3-piece',
@@ -739,70 +686,6 @@
             upsellOfferText: '',
             variants: [
               { colorName: 'Ivory & Blue', swatchHex: '#3B5998', size: 'M, L, XL', imageUrl: 'dress-1.jpg', svg: createDressSvg('#3B5998', '#F0F9FF', 'IMG 9') }
-            ]
-          },
-          {
-            id: 'prod-festive-evening',
-            name: 'Rose Motif 3-Piece Ensemble',
-            categoryId: 'cat-festive-wear',
-            serial: 2,
-            price: 3450,
-            oldPrice: 3890,
-            stock: 14,
-            soldCount: 19,
-            description: 'Refined 3-piece outfit crafted for family gatherings and celebrations.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Beige & Rose', swatchHex: '#C96A7B', size: 'M, L, XL', imageUrl: 'dress-12_2.jpg', svg: createDressSvg('#C96A7B', '#E0F2FE', 'DRESS-1') }
-            ]
-          },
-          {
-            id: 'prod-2p-everyday',
-            name: 'Plum Embroidered 3-Piece Set',
-            categoryId: 'cat-2-piece',
-            serial: 2,
-            price: 1790,
-            oldPrice: 2050,
-            stock: 21,
-            soldCount: 31,
-            description: 'Detailed embroidery set suitable for daily outings and comfort.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Deep Plum', swatchHex: '#6B3E6C', size: 'M, L, XL', imageUrl: 'dress-5.jpg', svg: createDressSvg('#6B3E6C', '#FEF9C3', 'DRESS-2') }
-            ]
-          },
-          {
-            id: 'prod-coord-urban',
-            name: 'Floral Black & White Set',
-            categoryId: 'cat-coord-set',
-            serial: 2,
-            price: 2290,
-            oldPrice: 2590,
-            stock: 18,
-            soldCount: 24,
-            description: 'Botanical printed top and matching pants for a smart everyday look.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Off-White & Black', swatchHex: '#27272A', size: 'M, L, XL', imageUrl: 'dress-14.jpg', svg: createDressSvg('#27272A', '#CCFBF1', 'DRESS-14') }
-            ]
-          },
-          {
-            id: 'prod-1p-classic',
-            name: 'Camel Brown Embroidered 3-Piece',
-            categoryId: 'cat-1-piece',
-            serial: 2,
-            price: 1650,
-            oldPrice: 1890,
-            stock: 17,
-            soldCount: 21,
-            description: 'Embroidered outfit with clean cut and comfortable fit.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Camel & Brown', swatchHex: '#5C3A21', size: 'M, L, XL', imageUrl: 'dress-6.jpg', svg: createDressSvg('#5C3A21', '#EDE9FE', 'DRESS-3') }
             ]
           },
           {
@@ -854,10 +737,106 @@
             ]
           },
           {
-            id: 'prod-extra-15',
-            name: 'Collar Tunic & Trouser Set',
+            id: 'prod-2p-lawn',
+            name: 'Sapphire Breeze 2-Piece Set',
+            categoryId: 'cat-2-piece',
+            serial: 6,
+            price: 1850,
+            oldPrice: 2100,
+            stock: 30,
+            soldCount: 29,
+            description: 'Lightweight 2-piece set designed for comfortable all-day wear.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Sapphire Blue', swatchHex: '#0284C7', size: 'M, L, XL', imageUrl: 'dress-2.jpg', svg: createDressSvg('#0284C7', '#E0F2FE', '2-PIECE 06') }
+            ]
+          },
+          {
+            id: 'prod-2p-everyday',
+            name: 'Plum Embroidered 2-Piece Set',
+            categoryId: 'cat-2-piece',
+            serial: 7,
+            price: 1790,
+            oldPrice: 2050,
+            stock: 21,
+            soldCount: 31,
+            description: 'Detailed embroidery set suitable for daily outings and comfort.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Deep Plum', swatchHex: '#6B3E6C', size: 'M, L, XL', imageUrl: 'dress-5.jpg', svg: createDressSvg('#6B3E6C', '#FEF9C3', 'DRESS-2') }
+            ]
+          },
+          {
+            id: 'prod-1p-pastel',
+            name: 'Pastel Muse 1-Piece Tunic',
+            categoryId: 'cat-1-piece',
+            serial: 8,
+            price: 1550,
+            oldPrice: 1790,
+            stock: 20,
+            soldCount: 26,
+            description: 'Easy single-piece tunic with soft fall and refined finish.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Deep Teal', swatchHex: '#0B5B56', size: 'M, L, XL', imageUrl: 'dress-3.jpg', svg: createDressSvg('#0B5B56', '#FEF3C7', '1-PIECE 08') }
+            ]
+          },
+          {
+            id: 'prod-1p-classic',
+            name: 'Camel Brown 1-Piece Tunic',
+            categoryId: 'cat-1-piece',
+            serial: 9,
+            price: 1650,
+            oldPrice: 1890,
+            stock: 17,
+            soldCount: 21,
+            description: 'Embroidered outfit with clean cut and comfortable fit.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Camel & Brown', swatchHex: '#5C3A21', size: 'M, L, XL', imageUrl: 'dress-6.jpg', svg: createDressSvg('#5C3A21', '#EDE9FE', 'DRESS-3') }
+            ]
+          },
+          {
+            id: 'prod-coord-botanical',
+            name: 'Botanical Edit Co-ord Set',
             categoryId: 'cat-coord-set',
-            serial: 3,
+            serial: 10,
+            price: 2150,
+            oldPrice: 2450,
+            stock: 22,
+            soldCount: 37,
+            description: 'Coordinated top & trouser set with clean modern tailoring.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Beige & Collar', swatchHex: '#D6C7B2', size: 'M, L, XL', imageUrl: 'dress-4.jpg', svg: createDressSvg('#D6C7B2', '#F0FDFA', 'DRESS-4') }
+            ]
+          },
+          {
+            id: 'prod-coord-urban',
+            name: 'Floral Black & White Co-ord Set',
+            categoryId: 'cat-coord-set',
+            serial: 11,
+            price: 2290,
+            oldPrice: 2590,
+            stock: 18,
+            soldCount: 24,
+            description: 'Botanical printed top and matching pants for a smart everyday look.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Off-White & Black', swatchHex: '#27272A', size: 'M, L, XL', imageUrl: 'dress-14.jpg', svg: createDressSvg('#27272A', '#CCFBF1', 'DRESS-14') }
+            ]
+          },
+          {
+            id: 'prod-extra-15',
+            name: 'Collar Tunic & Trouser Co-ord Set',
+            categoryId: 'cat-coord-set',
+            serial: 12,
             price: 2190,
             oldPrice: 2490,
             stock: 19,
@@ -867,6 +846,38 @@
             upsellOfferText: '',
             variants: [
               { colorName: 'Sand & Black', swatchHex: '#3F3F46', size: 'M, L, XL', imageUrl: 'dress-15.jpg', svg: createDressSvg('#3F3F46', '#FAFAFA', 'DRESS-15') }
+            ]
+          },
+          {
+            id: 'prod-festive-royal',
+            name: 'Royal Festive Designer 3-Piece',
+            categoryId: 'cat-festive-wear',
+            serial: 13,
+            price: 3250,
+            oldPrice: 3650,
+            stock: 19,
+            soldCount: 41,
+            description: 'Occasion-ready outfit with detailed motifs and graceful drape.',
+            upsellId: 'prod-2p-lawn',
+            upsellOfferText: 'Add with ৳150 off!',
+            variants: [
+              { colorName: 'Royal Crimson', swatchHex: '#B91C1C', size: 'M, L, XL', imageUrl: 'dress-11.jpg', svg: createDressSvg('#B91C1C', '#FEF3C7', 'DRESS-11') }
+            ]
+          },
+          {
+            id: 'prod-festive-evening',
+            name: 'Rose Motif Festive Ensemble',
+            categoryId: 'cat-festive-wear',
+            serial: 14,
+            price: 3450,
+            oldPrice: 3890,
+            stock: 14,
+            soldCount: 19,
+            description: 'Refined 3-piece outfit crafted for family gatherings and celebrations.',
+            upsellId: '',
+            upsellOfferText: '',
+            variants: [
+              { colorName: 'Beige & Rose', swatchHex: '#C96A7B', size: 'M, L, XL', imageUrl: 'dress-12_2.jpg', svg: createDressSvg('#C96A7B', '#E0F2FE', 'DRESS-1') }
             ]
           }
         ],
@@ -902,6 +913,12 @@
       };
     }
 
+    function normalizeAutoSerials(list) {
+      return [...(list || [])]
+        .sort((a, b) => (a.serial || 999) - (b.serial || 999))
+        .map((item, idx) => ({ ...item, serial: idx + 1 }));
+    }
+
     let state = loadState();
     let cart = [];
 
@@ -921,7 +938,7 @@
         }
         const parsed = JSON.parse(raw);
         const def = getDefaultState();
-        return {
+        const merged = {
           ...def,
           ...parsed,
           brand: { ...def.brand, ...(parsed.brand || {}) },
@@ -932,6 +949,9 @@
           clarity: { ...def.clarity, ...(parsed.clarity || {}) },
           heroSlides: Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0 ? parsed.heroSlides : def.heroSlides
         };
+        merged.categories = normalizeAutoSerials(merged.categories);
+        merged.products = normalizeAutoSerials(merged.products);
+        return merged;
       } catch {
         return getDefaultState();
       }
@@ -956,8 +976,8 @@
       pendingPopupImageData = '';
       pendingLandingImageData = '';
       saveState();
-      renderAll();
-      if (!document.getElementById('admin-view').classList.contains('hidden')) {
+      goHomeView();
+      if (activePageMode === 'admin') {
         renderAdminPanel();
       }
       showToast('Demo data reset to Wajiha Lifestyle defaults!');
@@ -1054,40 +1074,128 @@
         const key = el.getAttribute('data-i18n');
         if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
       });
-      renderStorefront();
-      renderLandingPageView();
+      renderActiveView();
       showToast(lang === 'bn' ? 'বাংলা ভাষা চালু হয়েছে' : 'English language active');
     }
 
-    function ensureStorefrontVisible() {
+    function switchPageMode(mode, catId = null) {
+      activePageMode = mode;
+      if (mode === 'category' && catId) {
+        activeCategoryPageId = catId;
+      }
       const sf = document.getElementById('storefront-view');
+      const cp = document.getElementById('category-page-view');
       const lp = document.getElementById('landing-page-view');
       const ad = document.getElementById('admin-view');
       const btn = document.getElementById('view-switch-btn');
-      if (ad) ad.classList.add('hidden');
-      if (lp) lp.classList.add('hidden');
-      if (sf) sf.classList.remove('hidden');
-      if (btn) btn.textContent = 'Admin Panel';
+
+      if (sf) sf.classList.toggle('hidden', mode !== 'home');
+      if (cp) cp.classList.toggle('hidden', mode !== 'category');
+      if (lp) lp.classList.toggle('hidden', mode !== 'landing');
+      if (ad) ad.classList.toggle('hidden', mode !== 'admin');
+      if (btn) btn.textContent = mode === 'admin' ? 'Storefront View' : 'Admin Panel';
+
+      const catObj = state.categories.find(c => c.id === catId);
+      const slug = catObj ? (catObj.slug || encodeURIComponent(catObj.name.toLowerCase().replace(/\s+/g, '-'))) : '';
+      const nextHash = mode === 'home'
+        ? '#/home'
+        : mode === 'category'
+          ? `#/category/${slug}`
+          : mode === 'landing'
+            ? '#/landing'
+            : '#/admin';
+      if (window.location.hash !== nextHash) {
+        try { history.replaceState(null, '', nextHash); } catch { window.location.hash = nextHash; }
+      }
+
+      renderActiveView();
+      if (mode === 'admin') {
+        renderAdminPanel();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategoryPage(catId) {
+      const cat = state.categories.find(c => c.id === catId) || state.categories[0];
+      if (!cat) return;
+      switchPageMode('category', cat.id);
+      recordClarityActivity('Opened Category Page', `${cat.name} (#${cat.serial})`);
+      trackPixelEvent('ViewCategoryPage', { categoryId: cat.id, categoryName: cat.name, serial: cat.serial });
+    }
+
+    function renderCategoryPageView() {
+      const sortedCats = normalizeAutoSerials(state.categories);
+      const cat = sortedCats.find(c => c.id === activeCategoryPageId) || sortedCats[0];
+      if (!cat) return;
+      activeCategoryPageId = cat.id;
+
+      const items = normalizeAutoSerials(state.products.filter(p => p.categoryId === cat.id));
+      const idx = sortedCats.findIndex(c => c.id === cat.id);
+      const prevCat = sortedCats[(idx - 1 + sortedCats.length) % sortedCats.length];
+      const nextCat = sortedCats[(idx + 1) % sortedCats.length];
+
+      document.getElementById('category-page-container').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="goHomeView()" class="px-4 py-2 rounded-full bg-[#F2FAF9] hover:bg-[#DFF3F1] text-[#0B5B56] border border-teal-200 font-bold text-xs cursor-pointer">
+              ← Home Page
+            </button>
+            <span class="text-xs text-zinc-400">/</span>
+            <span class="text-xs font-extrabold text-[#0F7C74]">Category Page: ${cat.name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${prevCat ? `<button type="button" onclick="openCategoryPage('${prevCat.id}')" class="px-3.5 py-1.5 rounded-full border border-teal-200 hover:bg-teal-50 text-xs font-bold text-zinc-700 cursor-pointer">‹ ${prevCat.name}</button>` : ''}
+            ${nextCat ? `<button type="button" onclick="openCategoryPage('${nextCat.id}')" class="px-3.5 py-1.5 rounded-full border border-teal-200 hover:bg-teal-50 text-xs font-bold text-zinc-700 cursor-pointer">${nextCat.name} ›</button>` : ''}
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-[#F2FAF9] via-[#E3F5F3] to-[#FEF9E7] border border-teal-200/80 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-soft">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-white border border-teal-200 text-[#0B5B56] text-xs font-extrabold">Category #${cat.serial}</span>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">${items.length} Products</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-zinc-950">${cat.name}</h1>
+            <p class="text-sm text-zinc-600 max-w-2xl">${cat.description}</p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button type="button" onclick="goToCheckoutView()" class="px-5 py-2.5 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm cursor-pointer">
+                Order with Cash on Delivery →
+              </button>
+              <button type="button" onclick="currentAdminTab='categories'; toggleAdminView();" class="px-4 py-2.5 rounded-2xl bg-white border border-teal-200 text-[#0B5B56] font-bold text-xs cursor-pointer">
+                ✏️ Edit Category
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2 bg-white border-2 border-teal-300 shadow-card overflow-hidden">
+              <div class="w-full h-full rounded-full overflow-hidden">
+                ${renderCategoryBadge(cat)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950">${cat.name} Collection</h2>
+            <span class="text-xs font-semibold text-zinc-500">Ordered by Product Serial</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            ${items.map(renderProductCard).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function openLandingPageView() {
-      const sf = document.getElementById('storefront-view');
-      const lp = document.getElementById('landing-page-view');
-      const ad = document.getElementById('admin-view');
-      const btn = document.getElementById('view-switch-btn');
-      if (ad) ad.classList.add('hidden');
-      if (sf) sf.classList.add('hidden');
-      if (lp) lp.classList.remove('hidden');
-      if (btn) btn.textContent = 'Admin Panel';
-      renderLandingPageView();
+      switchPageMode('landing');
       recordClarityActivity('Opened Landing Page', state.landingPage?.headline || 'Landing');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderLandingPageView() {
       const lp = state.landingPage || getDefaultState().landingPage;
       const featuredProd = state.products.find(p => p.id === lp.featuredProductId) || state.products[0];
-      const picks = state.products.slice(0, 4);
+      const picks = normalizeAutoSerials(state.products).slice(0, 4);
       const imgSrc = lp.imageUrl || featuredProd?.variants?.[0]?.imageUrl || '9.jpg';
       const bullets = Array.isArray(lp.highlights) && lp.highlights.length > 0
         ? lp.highlights
@@ -1096,7 +1204,7 @@
       document.getElementById('landing-page-container').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3">
           <button type="button" onclick="goHomeView()" class="px-4 py-2 rounded-full bg-[#F2FAF9] hover:bg-[#DFF3F1] text-[#0B5B56] border border-teal-200 font-bold text-xs cursor-pointer">
-            ← Back to Storefront
+            ← Back to Home Page
           </button>
           <button type="button" onclick="currentAdminTab='landing'; toggleAdminView();" class="px-4 py-2 rounded-full bg-[#0B5B56] hover:bg-[#084743] text-white font-bold text-xs cursor-pointer">
             ✏️ Edit Landing Page in Admin
@@ -1112,7 +1220,7 @@
               ${bullets.map(b => `<li class="flex items-start gap-2 text-xs sm:text-sm font-semibold text-zinc-800"><span class="text-[#0F7C74] font-extrabold">✓</span><span>${b}</span></li>`).join('')}
             </ul>
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="button" onclick="if(state.products[0]) addProductToCart('${featuredProd ? featuredProd.id : state.products[0].id}', 0, 'M'); ensureStorefrontVisible(); document.getElementById('checkout-section').scrollIntoView({behavior:'smooth'});" class="px-6 py-3.5 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-sm shadow-soft cursor-pointer">
+              <button type="button" onclick="if(state.products[0]) addProductToCart('${featuredProd ? featuredProd.id : state.products[0].id}', 0, 'M'); goToCheckoutView();" class="px-6 py-3.5 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-sm shadow-soft cursor-pointer">
                 ${lp.ctaText || 'Order Now with Cash on Delivery'} →
               </button>
               ${featuredProd ? `<span class="px-4 py-2.5 rounded-2xl bg-white border border-teal-200 text-sm font-extrabold text-[#0B5B56]">Featured: ${formatBdt(featuredProd.price)}</span>` : ''}
@@ -1130,7 +1238,7 @@
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950">Featured Pieces in This Campaign</h2>
-            <button type="button" onclick="ensureStorefrontVisible(); document.getElementById('checkout-section').scrollIntoView({behavior:'smooth'});" class="text-xs sm:text-sm font-bold text-[#0F7C74] hover:underline cursor-pointer">
+            <button type="button" onclick="goToCheckoutView()" class="text-xs sm:text-sm font-bold text-[#0F7C74] hover:underline cursor-pointer">
               Go to COD Checkout ↓
             </button>
           </div>
@@ -1141,26 +1249,29 @@
       `;
     }
 
-    function jumpToSection(secId) {
-      ensureStorefrontVisible();
-      renderStorefront();
+    function goHomeView() {
+      switchPageMode('home');
+      const inp = document.getElementById('search-input');
+      if (inp) inp.value = '';
+      recordClarityActivity('Returned to Home', 'Home Page');
+    }
+
+    function jumpToHomeSection(secId) {
+      switchPageMode('home');
       recordClarityActivity('Clicked Menu', secId);
       setTimeout(() => {
         const el = document.getElementById(secId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 20);
+      }, 30);
     }
 
-    function goHomeView() {
-      ensureStorefrontVisible();
-      activeCategoryFilter = 'ALL';
-      const inp = document.getElementById('search-input');
-      if (inp) inp.value = '';
-      renderHeroCarousel();
-      renderStorefront();
-      syncCartUI();
-      recordClarityActivity('Returned to Home', 'Storefront Home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function goToCheckoutView() {
+      switchPageMode('home');
+      trackPixelEvent('InitiateCheckout', { source: 'navigation' });
+      setTimeout(() => {
+        const el = document.getElementById('checkout-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 30);
     }
 
     function renderVariantMedia(v) {
@@ -1191,13 +1302,13 @@
 
       if (coverUrl) {
         box.innerHTML = `
-          <div onclick="document.getElementById('new-arrivals-section').scrollIntoView({behavior:'smooth'})" class="relative w-full h-full cursor-pointer">
+          <div onclick="jumpToHomeSection('new-arrivals-section')" class="relative w-full h-full cursor-pointer">
             <img src="${coverUrl}" alt="Wajiha Lifestyle Banner" class="w-full h-full object-cover" />
           </div>
         `;
       } else if (slide && slide.imageUrl) {
         box.innerHTML = `
-          <div onclick="document.getElementById('new-arrivals-section').scrollIntoView({behavior:'smooth'})" class="relative w-full h-full cursor-pointer">
+          <div onclick="jumpToHomeSection('new-arrivals-section')" class="relative w-full h-full cursor-pointer">
             <img src="${slide.imageUrl}" alt="${slide.headline || 'Wajiha Lifestyle'}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
             <div style="display:none; background: linear-gradient(125deg, #DDF3F1 0%, #F2FAF9 50%, #FEF6E4 100%);" class="w-full h-full items-center justify-center p-6 sm:p-10 text-center">
               <div class="max-w-4xl w-full space-y-2">
@@ -1258,9 +1369,10 @@
       `;
     }
 
-    function renderStorefront() {
+    function renderHomePage() {
       const t = I18N[currentLang] || I18N.en;
-      const sortedCats = [...(state.categories || [])].sort((a, b) => (a.serial || 0) - (b.serial || 0));
+      const sortedCats = normalizeAutoSerials(state.categories);
+      const sortedProds = normalizeAutoSerials(state.products);
       const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
       const footAddr = document.getElementById('footer-address-text');
@@ -1271,7 +1383,7 @@
       const headerCatBox = document.getElementById('header-category-links');
       if (headerCatBox) {
         headerCatBox.innerHTML = sortedCats.map(c =>
-          `<button type="button" onclick="selectCategoryFilter('${c.id}')" class="hover:text-[#0F7C74] transition cursor-pointer ${activeCategoryFilter === c.id ? 'text-[#0F7C74] underline underline-offset-4' : ''}">${c.name}</button>`
+          `<button type="button" onclick="openCategoryPage('${c.id}')" class="hover:text-[#0F7C74] transition cursor-pointer ${activePageMode === 'category' && activeCategoryPageId === c.id ? 'text-[#0F7C74] underline underline-offset-4' : ''}">${c.name}</button>`
         ).join('');
       }
 
@@ -1279,25 +1391,25 @@
       if (mobileStrip) {
         mobileStrip.innerHTML = `
           <button type="button" onclick="goHomeView()" class="px-2.5 py-1 rounded-full bg-white border border-teal-200 font-bold text-[#0B5B56] cursor-pointer">${t.navHome}</button>
-          <button type="button" onclick="jumpToSection('new-arrivals-section')" class="px-2.5 py-1 rounded-full bg-white border border-teal-200 cursor-pointer">${t.navAll}</button>
-          <button type="button" onclick="triggerNewArrivalsFilter()" class="px-2.5 py-1 rounded-full bg-white border border-teal-200 cursor-pointer">${t.navNew}</button>
+          <button type="button" onclick="jumpToHomeSection('new-arrivals-section')" class="px-2.5 py-1 rounded-full bg-white border border-teal-200 cursor-pointer">${t.navAll}</button>
+          <button type="button" onclick="jumpToHomeSection('new-arrivals-section')" class="px-2.5 py-1 rounded-full bg-white border border-teal-200 cursor-pointer">${t.navNew}</button>
           <button type="button" onclick="openLandingPageView()" class="px-2.5 py-1 rounded-full bg-[#FBBF24] text-zinc-950 font-bold cursor-pointer">★ ${t.navLanding}</button>
-          ${sortedCats.map(c => `<button type="button" onclick="selectCategoryFilter('${c.id}')" class="px-2.5 py-1 rounded-full bg-white/80 hover:bg-white border border-teal-100 cursor-pointer">${c.name}</button>`).join('')}
+          ${sortedCats.map(c => `<button type="button" onclick="openCategoryPage('${c.id}')" class="px-2.5 py-1 rounded-full bg-white/80 hover:bg-white border border-teal-100 cursor-pointer">${c.name}</button>`).join('')}
         `;
       }
 
       const footerCatBox = document.getElementById('footer-category-links');
       if (footerCatBox) {
         footerCatBox.innerHTML = sortedCats.map(c =>
-          `<li><button type="button" onclick="selectCategoryFilter('${c.id}')" class="hover:text-[#0F7C74] cursor-pointer">${c.name}</button></li>`
+          `<li><button type="button" onclick="openCategoryPage('${c.id}')" class="hover:text-[#0F7C74] cursor-pointer">${c.name}</button></li>`
         ).join('');
       }
 
       const circStrip = document.getElementById('circular-category-strip');
       if (circStrip) {
         circStrip.innerHTML = sortedCats.map(c => `
-          <button type="button" onclick="selectCategoryFilter('${c.id}')" class="flex flex-col items-center gap-2.5 shrink-0 group cursor-pointer">
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1.5 bg-white border-2 ${activeCategoryFilter === c.id ? 'border-[#0F7C74] shadow-soft' : 'border-teal-200 group-hover:border-[#0F7C74]'} transition">
+          <button type="button" onclick="openCategoryPage('${c.id}')" class="flex flex-col items-center gap-2.5 shrink-0 group cursor-pointer">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1.5 bg-white border-2 border-teal-200 group-hover:border-[#0F7C74] transition">
               <div class="w-full h-full rounded-full overflow-hidden">
                 ${renderCategoryBadge(c)}
               </div>
@@ -1307,10 +1419,9 @@
         `).join('');
       }
 
-      const filteredNew = (state.products || []).filter(p => {
-        const matchCat = activeCategoryFilter === 'ALL' || p.categoryId === activeCategoryFilter;
-        const matchQ = !query || (p.name || '').toLowerCase().includes(query) || (p.description || '').toLowerCase().includes(query);
-        return matchCat && matchQ;
+      const filteredNew = sortedProds.filter(p => {
+        if (!query) return true;
+        return (p.name || '').toLowerCase().includes(query) || (p.description || '').toLowerCase().includes(query);
       });
 
       const naHeading = document.getElementById('new-arrivals-heading');
@@ -1322,13 +1433,11 @@
         naGrid.innerHTML = filteredNew.slice(0, 5).map(renderProductCard).join('');
       }
 
-      const visibleCats = activeCategoryFilter === 'ALL' ? sortedCats : sortedCats.filter(c => c.id === activeCategoryFilter);
+      // Home page shows ALL categories in serial order with their design layout; clicking opens separate category page
       const serBox = document.getElementById('serialized-categories-container');
       if (serBox) {
-        serBox.innerHTML = visibleCats.map(cat => {
-          const catItems = (state.products || [])
-            .filter(p => p.categoryId === cat.id)
-            .sort((a, b) => (a.serial || 0) - (b.serial || 0));
+        serBox.innerHTML = sortedCats.map(cat => {
+          const catItems = sortedProds.filter(p => p.categoryId === cat.id);
           const spotlight = catItems[0];
 
           return `
@@ -1344,7 +1453,7 @@
                     <p class="text-xs sm:text-sm text-zinc-600 mt-2 max-w-xl">${cat.description}</p>
                   </div>
                   <div>
-                    <button type="button" onclick="selectCategoryFilter('${cat.id}')" class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                    <button type="button" onclick="openCategoryPage('${cat.id}')" class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
                       <span>${t.seeAll}</span>
                       <span>→</span>
                     </button>
@@ -1364,8 +1473,8 @@
                         ${spotlight.oldPrice ? `<span class="text-xs line-through text-zinc-400">${formatBdt(spotlight.oldPrice)}</span>` : ''}
                       </div>
                     </div>
-                    <button type="button" onclick="openProductModal('${spotlight.id}')" class="mt-4 w-full py-2.5 rounded-full bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm transition cursor-pointer">
-                      ${t.viewBtn}
+                    <button type="button" onclick="openCategoryPage('${cat.id}')" class="mt-4 w-full py-2.5 rounded-full bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                      ${t.viewBtn} ${cat.name}
                     </button>
                   </div>
                 ` : ''}
@@ -1380,39 +1489,22 @@
       }
     }
 
-    function selectCategoryFilter(catId) {
-      ensureStorefrontVisible();
-      activeCategoryFilter = catId;
-      renderStorefront();
-      const target = document.getElementById('categories-section');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function triggerNewArrivalsFilter() {
-      ensureStorefrontVisible();
-      activeCategoryFilter = 'ALL';
-      const inp = document.getElementById('search-input');
-      if (inp) inp.value = '';
-      renderStorefront();
-      recordClarityActivity('Clicked New', 'New Arrivals');
-      const target = document.getElementById('new-arrivals-section');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-
     function focusSearchInput() {
-      ensureStorefrontVisible();
-      const inp = document.getElementById('search-input');
-      if (inp) {
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        inp.focus();
-      }
+      switchPageMode('home');
+      setTimeout(() => {
+        const inp = document.getElementById('search-input');
+        if (inp) {
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          inp.focus();
+        }
+      }, 30);
     }
 
     function scrollNewArrivals(dir) {
       if (state.products.length > 1) {
         if (dir > 0) state.products.push(state.products.shift());
         else state.products.unshift(state.products.pop());
-        renderStorefront();
+        renderHomePage();
       }
     }
 
@@ -1506,7 +1598,7 @@
               <button type="button" onclick="addProductToCart('${prod.id}', activeModalVariantIdx, activeModalSize); document.getElementById('product-modal').classList.add('hidden');" class="py-3 rounded-2xl bg-[#DFF3F1] hover:bg-[#BEE6E2] text-[#0B5B56] font-bold text-xs sm:text-sm cursor-pointer">
                 Add to Bag
               </button>
-              <button type="button" onclick="addProductToCart('${prod.id}', activeModalVariantIdx, activeModalSize); document.getElementById('product-modal').classList.add('hidden'); ensureStorefrontVisible(); document.getElementById('checkout-section').scrollIntoView({behavior:'smooth'});" class="py-3 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm cursor-pointer">
+              <button type="button" onclick="addProductToCart('${prod.id}', activeModalVariantIdx, activeModalSize); document.getElementById('product-modal').classList.add('hidden'); goToCheckoutView();" class="py-3 rounded-2xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm cursor-pointer">
                 Order Now (COD)
               </button>
             </div>
@@ -1729,36 +1821,22 @@
     }
 
     function toggleAdminView() {
-      const sf = document.getElementById('storefront-view');
-      const lp = document.getElementById('landing-page-view');
-      const ad = document.getElementById('admin-view');
-      const btn = document.getElementById('view-switch-btn');
-      const isHidden = ad ? ad.classList.contains('hidden') : true;
-      if (isHidden) {
-        if (sf) sf.classList.add('hidden');
-        if (lp) lp.classList.add('hidden');
-        if (ad) ad.classList.remove('hidden');
-        if (btn) btn.textContent = 'Storefront View';
-        renderAdminPanel();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (activePageMode === 'admin') {
+        switchPageMode('home');
       } else {
-        if (ad) ad.classList.add('hidden');
-        if (lp) lp.classList.add('hidden');
-        if (sf) sf.classList.remove('hidden');
-        if (btn) btn.textContent = 'Admin Panel';
-        renderAll();
+        switchPageMode('admin');
       }
     }
 
     const ADMIN_TABS = [
+      { id: 'home_editor', label: '🏠 Home Page Editor' },
+      { id: 'banner', label: '🖼️ Banners & Slides' },
       { id: 'landing', label: '★ Landing Page Builder' },
-      { id: 'dashboard', label: '📊 Sales Overview' },
-      { id: 'clarity', label: '👁️ Clarity & 7-Day Logs' },
-      { id: 'banner', label: '🖼️ Cover Banner & Save' },
-      { id: 'products', label: '👗 Products & Photos' },
-      { id: 'categories', label: '🗂️ Categories & 3-Piece Edit' },
+      { id: 'products', label: '👗 Products & Serial Order' },
+      { id: 'categories', label: '🗂️ Categories & Pages' },
       { id: 'popup', label: '✨ Brand Popup Editor' },
-      { id: 'sections', label: '✏️ Section & Store Texts' },
+      { id: 'clarity', label: '👁️ Clarity & 7-Day Logs' },
+      { id: 'dashboard', label: '📊 Sales Overview' },
       { id: 'orders', label: '📦 Orders & Block' },
       { id: 'delivery', label: '🚚 Delivery Charges' }
     ];
@@ -1769,7 +1847,103 @@
       `).join('');
 
       const box = document.getElementById('admin-tab-content');
-      if (currentAdminTab === 'landing') {
+      if (currentAdminTab === 'home_editor') {
+        const s = state.sectionLabels;
+        const sortedCats = normalizeAutoSerials(state.categories);
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-zinc-950">Home Page Editor</h2>
+              <p class="text-xs text-zinc-500">Edit Home Page headings, store info, and category serial order on Home.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="saveHomeEditorChanges(true)" class="px-3.5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs cursor-pointer">👁️ Save &amp; View Home</button>
+              <button type="button" onclick="saveHomeEditorChanges(false)" class="px-5 py-2.5 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm cursor-pointer">💾 Save Home</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">New Arrivals Heading</label>
+              <input id="sec-na-title" type="text" value="${s.newArrivalsTitle}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Collection Badge Label</label>
+              <input id="sec-feat-tag" type="text" value="${s.featuredTag}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Store Address</label>
+              <input id="sec-addr" type="text" value="${state.brand.address}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Hotline / Phone</label>
+              <input id="sec-phone" type="text" value="${state.brand.phone}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
+            </div>
+          </div>
+
+          <h3 class="text-sm font-extrabold text-zinc-900 mb-2">Home Page Category Serial Order</h3>
+          <div class="space-y-2">
+            ${sortedCats.map((c, idx) => `
+              <div class="p-3 rounded-2xl border border-teal-100 bg-[#F2FAF9]/50 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="font-bold text-zinc-900">#${c.serial} — ${c.name}</div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openCategoryPage('${c.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-bold text-[#0B5B56] cursor-pointer">Open Page</button>
+                  <button type="button" onclick="adminMoveCat('${c.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border font-bold text-xs disabled:opacity-30 cursor-pointer">↑</button>
+                  <button type="button" onclick="adminMoveCat('${c.id}', 1)" ${idx === sortedCats.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border font-bold text-xs disabled:opacity-30 cursor-pointer">↓</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentAdminTab === 'banner') {
+        const previewImg = pendingHeroCoverData || state.customHeroCover || '';
+        const slides = Array.isArray(state.heroSlides) ? state.heroSlides : getDefaultState().heroSlides;
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-zinc-950">Home Banners &amp; Slides Editor</h2>
+              <p class="text-xs text-zinc-500">Edit each banner slide or set a single custom cover photo.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="saveHeroSlidesChanges()" class="px-5 py-2.5 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm shadow-xs cursor-pointer">
+                💾 Save Slides &amp; Banner
+              </button>
+              <button type="button" onclick="clearCoverBanner()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer">
+                Clear Custom Cover
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 space-y-2">
+              <label class="block text-xs font-extrabold text-zinc-800">Upload Single Cover Photo from Device</label>
+              <input type="file" accept="image/*" onchange="stageHeroCoverFile(event)" class="w-full text-xs bg-white px-3 py-2 rounded-xl border border-teal-200 cursor-pointer" />
+            </div>
+            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 space-y-2">
+              <label class="block text-xs font-extrabold text-zinc-800">Custom Cover Image File / URL</label>
+              <input id="banner-url-input" type="text" value="${previewImg}" oninput="pendingHeroCoverData=this.value.trim(); renderBannerLivePreview();" placeholder="Leave empty for multi-slide carousel or enter file/URL" class="w-full px-3.5 py-2 rounded-xl bg-white border border-teal-200 text-xs" />
+            </div>
+          </div>
+
+          <div id="banner-live-preview" class="w-full h-44 rounded-2xl overflow-hidden border border-teal-200 bg-[#F2FAF9] flex items-center justify-center mb-5">
+            ${previewImg
+              ? `<img src="${previewImg}" alt="Banner Preview" class="w-full h-full object-cover" />`
+              : `<div class="text-xs text-zinc-700 p-4 text-center">Carousel Slides: <strong>${slides.map(s => s.imageUrl).join(' • ')}</strong></div>`
+            }
+          </div>
+
+          <h3 class="text-sm font-extrabold text-zinc-900 mb-2">Individual Carousel Slides</h3>
+          <div class="space-y-3">
+            ${slides.map((sl, i) => `
+              <div class="p-3.5 rounded-2xl border border-teal-200/80 bg-white grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="slide-img-${i}" type="text" value="${sl.imageUrl || ''}" placeholder="Image file/URL" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-semibold" />
+                <input id="slide-head-${i}" type="text" value="${sl.headline || ''}" placeholder="Headline" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-bold" />
+                <input id="slide-sub-${i}" type="text" value="${sl.sub || ''}" placeholder="Subtext" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs" />
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentAdminTab === 'landing') {
         const lp = state.landingPage || getDefaultState().landingPage;
         const lpImg = pendingLandingImageData || lp.imageUrl || '';
         const bullets = Array.isArray(lp.highlights) ? lp.highlights.join('\n') : '';
@@ -1824,100 +1998,21 @@
             </div>
           </div>
         `;
-      } else if (currentAdminTab === 'dashboard') {
-        const rev = state.orders.reduce((s, o) => s + (o.total || 0), 0);
-        box.innerHTML = `
-          <h2 class="text-xl font-extrabold text-zinc-950 mb-4">Sales &amp; Store Overview</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Total Revenue</div><div class="text-2xl font-extrabold text-[#0F7C74] mt-1">${formatBdt(rev)}</div></div>
-            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Total Orders</div><div class="text-2xl font-extrabold text-zinc-950 mt-1">${state.orders.length}</div></div>
-            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Products</div><div class="text-2xl font-extrabold text-zinc-950 mt-1">${state.products.length}</div></div>
-            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">7-Day Sessions</div><div class="text-2xl font-extrabold text-[#0F7C74] mt-1">${(state.clarity?.sessions || []).length}</div></div>
-          </div>
-        `;
-      } else if (currentAdminTab === 'clarity') {
-        pruneOldClaritySessions();
-        const sessions = state.clarity?.sessions || [];
+      } else if (currentAdminTab === 'products') {
+        const sortedProds = normalizeAutoSerials(state.products);
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-xl font-extrabold text-zinc-950">Clarity &amp; 7-Day Visitor Behavior Tracker</h2>
-              <p class="text-xs text-zinc-500">Tracks entry time, product interactions, order status &amp; exit time (max 7 days retention).</p>
+              <h2 class="text-xl font-extrabold text-zinc-950">Products &amp; Serial Order Manager</h2>
+              <p class="text-xs text-zinc-500">Auto-numbered serials are active; use ↑ / ↓ or serial number to place any product anywhere.</p>
             </div>
-            <button type="button" onclick="saveClaritySettings()" class="px-4 py-2 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs cursor-pointer">
-              💾 Save Clarity ID
+            <button type="button" onclick="applyCustomProductSerials()" class="px-4 py-2 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs cursor-pointer">
+              🔢 Apply Serial Numbers
             </button>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
-              <label class="block text-xs font-bold text-zinc-700 mb-1">Clarity Project ID</label>
-              <input id="clarity-pid-input" type="text" value="${state.clarity?.projectId || ''}" class="w-full px-3.5 py-2 rounded-xl bg-white border border-teal-200 text-xs sm:text-sm" />
-            </div>
-            <div class="text-xs font-bold text-[#0B5B56] bg-white px-3.5 py-2 rounded-xl border border-teal-200">
-              Retention Window: Max 7 Days
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            ${sessions.length === 0
-              ? `<div class="p-4 rounded-2xl border border-teal-100 text-xs text-zinc-500">No visitor sessions in the last 7 days yet.</div>`
-              : sessions.map(s => `
-                <div class="p-4 rounded-2xl border border-teal-200/80 bg-white space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="font-extrabold text-zinc-950">${s.sessionId} • <span class="${s.ordered ? 'text-emerald-700' : 'text-amber-700'}">${s.ordered ? 'Ordered ✓' : 'Did Not Order Yet'}</span></div>
-                    <div class="text-zinc-500">Entered: ${s.enteredText} • Last/Exit: ${s.exitedText}</div>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${(s.steps || []).map(st => `<span class="px-2.5 py-1 rounded-full bg-[#F2FAF9] border border-teal-100 text-[11px] text-zinc-700"><strong>${st.time}</strong>: ${st.action}${st.detail ? ` (${st.detail})` : ''}</span>`).join('')}
-                  </div>
-                </div>
-              `).join('')
-            }
-          </div>
-        `;
-      } else if (currentAdminTab === 'banner') {
-        const previewImg = pendingHeroCoverData || state.customHeroCover || '';
-        const slides = Array.isArray(state.heroSlides) ? state.heroSlides : getDefaultState().heroSlides;
-        box.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-xl font-extrabold text-zinc-950">Full-Width Cover Banner &amp; Top Slides</h2>
-              <p class="text-xs text-zinc-500">Top carousel uses JPG1.jpg, JPG2.jpg &amp; JPG3.jpg by default, or set a single custom cover below.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="saveCoverBannerChanges()" class="px-5 py-2.5 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm shadow-xs cursor-pointer">
-                💾 Save Banner
-              </button>
-              <button type="button" onclick="clearCoverBanner()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer">
-                Use 3-Slide Default
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 space-y-2">
-              <label class="block text-xs font-extrabold text-zinc-800">Upload Single Cover Photo from Device</label>
-              <input type="file" accept="image/*" onchange="stageHeroCoverFile(event)" class="w-full text-xs bg-white px-3 py-2 rounded-xl border border-teal-200 cursor-pointer" />
-            </div>
-            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 space-y-2">
-              <label class="block text-xs font-extrabold text-zinc-800">Or Enter Image File / URL (e.g. JPG1.jpg)</label>
-              <input id="banner-url-input" type="text" value="${previewImg}" oninput="pendingHeroCoverData=this.value.trim(); renderBannerLivePreview();" placeholder="JPG1.jpg or https://..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-teal-200 text-xs" />
-            </div>
-          </div>
-
-          <div id="banner-live-preview" class="w-full h-56 rounded-2xl overflow-hidden border border-teal-200 bg-[#F2FAF9] flex items-center justify-center mb-5">
-            ${previewImg
-              ? `<img src="${previewImg}" alt="Banner Preview" class="w-full h-full object-cover" />`
-              : `<div class="text-xs text-zinc-700 p-4 text-center">Active Top Carousel Slides: <strong>${slides.map(s => s.imageUrl).join(' • ')}</strong></div>`
-            }
-          </div>
-        `;
-      } else if (currentAdminTab === 'products') {
-        box.innerHTML = `
-          <h2 class="text-xl font-extrabold text-zinc-950 mb-4">Products, Names, Prices &amp; Photos</h2>
           <form onsubmit="adminAddProduct(event)" class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 mb-6 space-y-3">
-            <div class="font-extrabold text-xs uppercase tracking-wider text-[#0B5B56]">+ Add New Item</div>
+            <div class="font-extrabold text-xs uppercase tracking-wider text-[#0B5B56]">+ Add New Item (Auto-assigned next serial)</div>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <input id="adm-pname" type="text" required placeholder="Item Name (e.g. 3-Piece)" class="px-3.5 py-2 rounded-xl bg-white border border-teal-200 text-xs sm:text-sm" />
               <select id="adm-pcat" class="px-3.5 py-2 rounded-xl bg-white border border-teal-200 text-xs sm:text-sm">${state.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select>
@@ -1931,17 +2026,24 @@
           </form>
 
           <div class="space-y-3">
-            ${state.products.map(p => {
+            ${sortedProds.map((p, idx) => {
               const curImg = pendingProdUploads[p.id] || p.variants[0]?.imageUrl || '';
               return `
                 <div class="p-4 rounded-2xl border border-teal-200/80 bg-white flex flex-col gap-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 flex-1">
+                      <div class="flex flex-col items-center gap-1 shrink-0">
+                        <button type="button" onclick="moveProductSerial('${p.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="w-7 h-6 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 font-bold text-xs disabled:opacity-30 cursor-pointer">↑</button>
+                        <input id="prod-serial-${p.id}" type="number" min="1" value="${p.serial}" class="w-12 text-center py-0.5 rounded-lg border border-teal-300 text-xs font-extrabold text-[#0B5B56]" title="Serial #" />
+                        <button type="button" onclick="moveProductSerial('${p.id}', 1)" ${idx === sortedProds.length - 1 ? 'disabled' : ''} class="w-7 h-6 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 font-bold text-xs disabled:opacity-30 cursor-pointer">↓</button>
+                      </div>
                       <div class="w-12 h-14 rounded-xl overflow-hidden border border-teal-100 shrink-0">${renderVariantMedia({ ...p.variants[0], imageUrl: curImg })}</div>
                       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
                         <input id="edit-pname-${p.id}" type="text" value="${p.name}" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-bold" />
                         <input id="edit-pprice-${p.id}" type="number" value="${p.price}" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-bold" />
-                        <input id="edit-pstock-${p.id}" type="number" value="${p.stock}" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-bold" />
+                        <select id="edit-pcat-${p.id}" class="px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-semibold bg-white">
+                          ${state.categories.map(c => `<option value="${c.id}" ${p.categoryId === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                        </select>
                       </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
@@ -1967,12 +2069,12 @@
           </div>
         `;
       } else if (currentAdminTab === 'categories') {
-        const sorted = [...state.categories].sort((a, b) => a.serial - b.serial);
+        const sorted = normalizeAutoSerials(state.categories);
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-xl font-extrabold text-zinc-950">Categories &amp; 3-Piece Custom Names &amp; Photos</h2>
-              <p class="text-xs text-zinc-500">Edit 3-Piece or any category name, description, photo or serial order, then click Save.</p>
+              <h2 class="text-xl font-extrabold text-zinc-950">Categories &amp; Separate Category Pages</h2>
+              <p class="text-xs text-zinc-500">Every category has its own dedicated page view and appears in serial order on Home.</p>
             </div>
             <button type="button" onclick="saveAllCategoryEdits()" class="px-5 py-2.5 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm cursor-pointer">
               💾 Save Categories
@@ -1999,6 +2101,7 @@
                       </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="openCategoryPage('${c.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-extrabold cursor-pointer">View Page</button>
                       <label class="px-2.5 py-1 rounded-lg bg-[#F2FAF9] border border-teal-200 text-xs font-bold text-[#0B5B56] cursor-pointer">
                         📷 Photo
                         <input type="file" accept="image/*" class="hidden" onchange="stageCategoryPhoto('${c.id}', event)" />
@@ -2055,35 +2158,56 @@
             </div>
           </div>
         `;
-      } else if (currentAdminTab === 'sections') {
-        const s = state.sectionLabels;
+      } else if (currentAdminTab === 'clarity') {
+        pruneOldClaritySessions();
+        const sessions = state.clarity?.sessions || [];
         box.innerHTML = `
-          <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-xl font-extrabold text-zinc-950">Section Titles &amp; Store Info</h2>
-              <p class="text-xs text-zinc-500">Edit headings, address, or phone number and click Save.</p>
+              <h2 class="text-xl font-extrabold text-zinc-950">Clarity &amp; 7-Day Visitor Behavior Tracker</h2>
+              <p class="text-xs text-zinc-500">Tracks entry time, separate category page views, order status &amp; exit time.</p>
             </div>
-            <button type="button" onclick="saveSectionLabels()" class="px-5 py-2.5 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs sm:text-sm cursor-pointer">
-              💾 Save Texts
+            <button type="button" onclick="saveClaritySettings()" class="px-4 py-2 rounded-xl bg-[#0F7C74] hover:bg-[#0B5B56] text-white font-bold text-xs cursor-pointer">
+              💾 Save Clarity ID
             </button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-zinc-700 mb-1">New Arrivals Heading</label>
-              <input id="sec-na-title" type="text" value="${s.newArrivalsTitle}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
+
+          <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200 mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex-1 min-w-[220px]">
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Clarity Project ID</label>
+              <input id="clarity-pid-input" type="text" value="${state.clarity?.projectId || ''}" class="w-full px-3.5 py-2 rounded-xl bg-white border border-teal-200 text-xs sm:text-sm" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-zinc-700 mb-1">Collection Badge Label</label>
-              <input id="sec-feat-tag" type="text" value="${s.featuredTag}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
+            <div class="text-xs font-bold text-[#0B5B56] bg-white px-3.5 py-2 rounded-xl border border-teal-200">
+              Retention Window: Max 7 Days
             </div>
-            <div>
-              <label class="block text-xs font-bold text-zinc-700 mb-1">Store Address</label>
-              <input id="sec-addr" type="text" value="${state.brand.address}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-zinc-700 mb-1">Hotline / Phone</label>
-              <input id="sec-phone" type="text" value="${state.brand.phone}" class="w-full px-3.5 py-2 rounded-xl border border-teal-200 text-sm" />
-            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${sessions.length === 0
+              ? `<div class="p-4 rounded-2xl border border-teal-100 text-xs text-zinc-500">No visitor sessions in the last 7 days yet.</div>`
+              : sessions.map(s => `
+                <div class="p-4 rounded-2xl border border-teal-200/80 bg-white space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="font-extrabold text-zinc-950">${s.sessionId} • <span class="${s.ordered ? 'text-emerald-700' : 'text-amber-700'}">${s.ordered ? 'Ordered ✓' : 'Did Not Order Yet'}</span></div>
+                    <div class="text-zinc-500">Entered: ${s.enteredText} • Last/Exit: ${s.exitedText}</div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${(s.steps || []).map(st => `<span class="px-2.5 py-1 rounded-full bg-[#F2FAF9] border border-teal-100 text-[11px] text-zinc-700"><strong>${st.time}</strong>: ${st.action}${st.detail ? ` (${st.detail})` : ''}</span>`).join('')}
+                  </div>
+                </div>
+              `).join('')
+            }
+          </div>
+        `;
+      } else if (currentAdminTab === 'dashboard') {
+        const rev = state.orders.reduce((s, o) => s + (o.total || 0), 0);
+        box.innerHTML = `
+          <h2 class="text-xl font-extrabold text-zinc-950 mb-4">Sales &amp; Store Overview</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Total Revenue</div><div class="text-2xl font-extrabold text-[#0F7C74] mt-1">${formatBdt(rev)}</div></div>
+            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Total Orders</div><div class="text-2xl font-extrabold text-zinc-950 mt-1">${state.orders.length}</div></div>
+            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Products</div><div class="text-2xl font-extrabold text-zinc-950 mt-1">${state.products.length}</div></div>
+            <div class="p-4 rounded-2xl bg-[#F2FAF9] border border-teal-200"><div class="text-xs text-zinc-500">Categories</div><div class="text-2xl font-extrabold text-[#0F7C74] mt-1">${state.categories.length}</div></div>
           </div>
         `;
       } else if (currentAdminTab === 'orders') {
@@ -2132,6 +2256,20 @@
       }
     }
 
+    function saveHomeEditorChanges(openHomeAfter = false) {
+      state.sectionLabels.newArrivalsTitle = document.getElementById('sec-na-title')?.value.trim() || state.sectionLabels.newArrivalsTitle;
+      state.sectionLabels.featuredTag = document.getElementById('sec-feat-tag')?.value.trim() || state.sectionLabels.featuredTag;
+      state.brand.address = document.getElementById('sec-addr')?.value.trim() || state.brand.address;
+      state.brand.phone = document.getElementById('sec-phone')?.value.trim() || state.brand.phone;
+      saveState();
+      if (openHomeAfter) {
+        goHomeView();
+      } else {
+        renderAdminPanel();
+        showToast('Home page settings saved!');
+      }
+    }
+
     function stageLandingPhoto(e) {
       const f = e.target.files?.[0];
       if (!f) return;
@@ -2162,7 +2300,6 @@
       };
       pendingLandingImageData = '';
       saveState();
-      renderLandingPageView();
       if (openAfter) {
         openLandingPageView();
       } else {
@@ -2195,24 +2332,29 @@
       const box = document.getElementById('banner-live-preview');
       if (!box) return;
       const src = pendingHeroCoverData || state.customHeroCover || '';
+      const slides = Array.isArray(state.heroSlides) ? state.heroSlides : getDefaultState().heroSlides;
       box.innerHTML = src
         ? `<img src="${src}" alt="Banner Preview" class="w-full h-full object-cover" />`
-        : `<div class="text-xs text-zinc-700 p-4 text-center">Active Top Carousel Slides: <strong>JPG1.jpg • JPG2.jpg • JPG3.jpg</strong></div>`;
+        : `<div class="text-xs text-zinc-700 p-4 text-center">Carousel Slides: <strong>${slides.map(s => s.imageUrl).join(' • ')}</strong></div>`;
     }
 
-    function saveCoverBannerChanges() {
-      const urlVal = document.getElementById('banner-url-input')?.value.trim();
-      const finalCover = pendingHeroCoverData || urlVal || state.customHeroCover || '';
-      if (!finalCover) {
-        showToast('Please choose an image or enter a file/URL first.', 'err');
-        return;
-      }
-      state.customHeroCover = finalCover;
+    function saveHeroSlidesChanges() {
+      const slides = Array.isArray(state.heroSlides) ? state.heroSlides : getDefaultState().heroSlides;
+      slides.forEach((sl, i) => {
+        const imgEl = document.getElementById(`slide-img-${i}`);
+        const headEl = document.getElementById(`slide-head-${i}`);
+        const subEl = document.getElementById(`slide-sub-${i}`);
+        if (imgEl && imgEl.value.trim()) sl.imageUrl = imgEl.value.trim();
+        if (headEl && headEl.value.trim()) sl.headline = headEl.value.trim();
+        if (subEl) sl.sub = subEl.value.trim();
+      });
+      const urlVal = document.getElementById('banner-url-input')?.value.trim() || '';
+      state.customHeroCover = pendingHeroCoverData || urlVal;
       pendingHeroCoverData = '';
       saveState();
       renderHeroCarousel();
       renderAdminPanel();
-      showToast('Cover banner saved!');
+      showToast('Banners & slides saved!');
     }
 
     function clearCoverBanner() {
@@ -2222,7 +2364,40 @@
       saveState();
       renderHeroCarousel();
       renderAdminPanel();
-      showToast('Top slider restored to JPG1.jpg, JPG2.jpg & JPG3.jpg!');
+      showToast('Custom cover cleared — carousel active!');
+    }
+
+    function moveProductSerial(prodId, delta) {
+      const s = normalizeAutoSerials(state.products);
+      const i = s.findIndex(x => x.id === prodId);
+      const t = i + delta;
+      if (i < 0 || t < 0 || t >= s.length) return;
+      const [moved] = s.splice(i, 1);
+      s.splice(t, 0, moved);
+      state.products = normalizeAutoSerials(s.map((x, idx) => ({ ...x, serial: idx + 1 })));
+      saveState();
+      renderAdminPanel();
+      showToast(`Moved "${moved.name}" to serial #${moved.serial}`);
+    }
+
+    function applyCustomProductSerials() {
+      const sorted = normalizeAutoSerials(state.products);
+      const updated = sorted.map((p, idx) => {
+        const inp = document.getElementById(`prod-serial-${p.id}`);
+        const rawNum = Number(inp?.value);
+        const targetSerial = Number.isFinite(rawNum) && rawNum > 0 ? rawNum : (idx + 1);
+        return { ...p, _desiredSerial: targetSerial, _origIdx: idx };
+      });
+      updated.sort((a, b) => (a._desiredSerial - b._desiredSerial) || (a._origIdx - b._origIdx));
+      state.products = updated.map((item, idx) => {
+        const copy = { ...item, serial: idx + 1 };
+        delete copy._desiredSerial;
+        delete copy._origIdx;
+        return copy;
+      });
+      saveState();
+      renderAdminPanel();
+      showToast('Product serial numbers updated!');
     }
 
     function stageProductPhoto(prodId, e) {
@@ -2243,26 +2418,24 @@
       if (!p) return;
       const nameVal = document.getElementById(`edit-pname-${prodId}`)?.value.trim();
       const priceVal = Number(document.getElementById(`edit-pprice-${prodId}`)?.value);
-      const stockVal = Number(document.getElementById(`edit-pstock-${prodId}`)?.value);
+      const catVal = document.getElementById(`edit-pcat-${prodId}`)?.value;
       const imgVal = document.getElementById(`edit-pimg-${prodId}`)?.value.trim();
       if (nameVal) p.name = nameVal;
       if (!Number.isNaN(priceVal) && priceVal > 0) p.price = priceVal;
-      if (!Number.isNaN(stockVal) && stockVal >= 0) p.stock = stockVal;
+      if (catVal) p.categoryId = catVal;
       const nextImg = pendingProdUploads[prodId] || imgVal || '';
       if (nextImg) {
         p.variants[0].imageUrl = nextImg;
       }
       delete pendingProdUploads[prodId];
       saveState();
-      renderStorefront();
       renderAdminPanel();
       showToast(`${p.name} saved!`);
     }
 
     function deleteProductItem(prodId) {
-      state.products = state.products.filter(x => x.id !== prodId);
+      state.products = normalizeAutoSerials(state.products.filter(x => x.id !== prodId));
       saveState();
-      renderStorefront();
       renderAdminPanel();
       showToast('Product removed.');
     }
@@ -2285,19 +2458,20 @@
       const name = document.getElementById('new-cat-name').value.trim();
       const desc = document.getElementById('new-cat-desc').value.trim() || `${name} collection at Wajiha Lifestyle.`;
       if (!name) return;
-      const nextSerial = state.categories.length + 1;
+      const slug = encodeURIComponent(name.toLowerCase().replace(/\s+/g, '-'));
       state.categories.push({
         id: 'cat-' + Date.now(),
+        slug,
         name,
         description: desc,
-        serial: nextSerial,
+        serial: state.categories.length + 1,
         imageUrl: '9.jpg',
         badgeSvg: createCircleBadgeSvg('#DFF3F1', '#8FD1CA', '#0F7C74', name.slice(0, 12))
       });
+      state.categories = normalizeAutoSerials(state.categories);
       saveState();
-      renderStorefront();
       renderAdminPanel();
-      showToast(`Category "${name}" added!`);
+      showToast(`Category "${name}" added with its own page!`);
     }
 
     function saveAllCategoryEdits() {
@@ -2305,14 +2479,17 @@
         const nEl = document.getElementById(`cat-name-${c.id}`);
         const dEl = document.getElementById(`cat-desc-${c.id}`);
         const iEl = document.getElementById(`cat-img-${c.id}`);
-        if (nEl && nEl.value.trim()) c.name = nEl.value.trim();
+        if (nEl && nEl.value.trim()) {
+          c.name = nEl.value.trim();
+          c.slug = encodeURIComponent(c.name.toLowerCase().replace(/\s+/g, '-'));
+        }
         if (dEl) c.description = dEl.value.trim();
         const nextImg = pendingCatUploads[c.id] || (iEl ? iEl.value.trim() : '');
         if (nextImg) c.imageUrl = nextImg;
         delete pendingCatUploads[c.id];
       });
+      state.categories = normalizeAutoSerials(state.categories);
       saveState();
-      renderStorefront();
       renderAdminPanel();
       showToast('All category names, descriptions & photos saved!');
     }
@@ -2348,16 +2525,6 @@
       openBrandPopup();
     }
 
-    function saveSectionLabels() {
-      state.sectionLabels.newArrivalsTitle = document.getElementById('sec-na-title')?.value.trim() || state.sectionLabels.newArrivalsTitle;
-      state.sectionLabels.featuredTag = document.getElementById('sec-feat-tag')?.value.trim() || state.sectionLabels.featuredTag;
-      state.brand.address = document.getElementById('sec-addr')?.value.trim() || state.brand.address;
-      state.brand.phone = document.getElementById('sec-phone')?.value.trim() || state.brand.phone;
-      saveState();
-      renderStorefront();
-      showToast('Store & section texts saved!');
-    }
-
     function handleAdminNewFile(e) {
       const f = e.target.files?.[0];
       if (!f) return;
@@ -2372,13 +2539,13 @@
       const categoryId = document.getElementById('adm-pcat').value;
       const price = Number(document.getElementById('adm-pprice').value) || 1990;
       const oldPrice = Number(document.getElementById('adm-pold').value) || 0;
-      const catCount = state.products.filter(p => p.categoryId === categoryId).length;
+      const nextSerial = state.products.length + 1;
       const newId = 'prod-' + Date.now();
-      state.products.unshift({
+      state.products.push({
         id: newId,
         name,
         categoryId,
-        serial: catCount + 1,
+        serial: nextSerial,
         price,
         oldPrice,
         stock: 20,
@@ -2396,22 +2563,22 @@
           }
         ]
       });
+      state.products = normalizeAutoSerials(state.products);
       newProdImageData = '';
       e.target.reset();
       saveState();
-      renderStorefront();
       renderAdminPanel();
-      showToast(`"${name}" added!`);
+      showToast(`"${name}" added at Serial #${nextSerial}!`);
     }
 
     function adminMoveCat(id, delta) {
-      const s = [...state.categories].sort((a, b) => a.serial - b.serial);
+      const s = normalizeAutoSerials(state.categories);
       const i = s.findIndex(x => x.id === id);
       const t = i + delta;
       if (i < 0 || t < 0 || t >= s.length) return;
-      [s[i].serial, s[t].serial] = [s[t].serial, s[i].serial];
-      s.sort((a, b) => a.serial - b.serial).forEach((x, idx) => x.serial = idx + 1);
-      state.categories = s;
+      const [moved] = s.splice(i, 1);
+      s.splice(t, 0, moved);
+      state.categories = normalizeAutoSerials(s.map((x, idx) => ({ ...x, serial: idx + 1 })));
       saveState();
       renderAdminPanel();
     }
@@ -2441,28 +2608,49 @@
       renderAdminPanel();
     }
 
-    function renderAll() {
+    function renderActiveView() {
       try {
         renderHeroCarousel();
-        renderStorefront();
-        renderLandingPageView();
+        renderHomePage();
+        if (activePageMode === 'category') renderCategoryPageView();
+        if (activePageMode === 'landing') renderLandingPageView();
         syncCartUI();
       } catch (err) {
-        console.error('Storefront render error:', err);
+        console.error('View render error:', err);
       }
+    }
+
+    function hydrateRouteFromHash() {
+      const h = window.location.hash || '';
+      if (h.startsWith('#/category/')) {
+        const slug = h.replace('#/category/', '').trim();
+        const found = state.categories.find(c => c.slug === slug || encodeURIComponent(c.name.toLowerCase().replace(/\s+/g, '-')) === slug);
+        if (found) {
+          switchPageMode('category', found.id);
+          return;
+        }
+      } else if (h === '#/landing') {
+        switchPageMode('landing');
+        return;
+      } else if (h === '#/admin') {
+        switchPageMode('admin');
+        return;
+      }
+      renderActiveView();
     }
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
-        renderAll();
-        recordClarityActivity('Entered Storefront', 'Home Page');
-        setTimeout(() => trackPixelEvent('PageView', { page: 'Wajiha Lifestyle Storefront' }), 0);
+        hydrateRouteFromHash();
+        recordClarityActivity('Entered Storefront', window.location.hash || '#/home');
+        setTimeout(() => trackPixelEvent('PageView', { page: window.location.hash || '#/home' }), 0);
       });
     } else {
-      renderAll();
-      recordClarityActivity('Entered Storefront', 'Home Page');
-      setTimeout(() => trackPixelEvent('PageView', { page: 'Wajiha Lifestyle Storefront' }), 0);
+      hydrateRouteFromHash();
+      recordClarityActivity('Entered Storefront', window.location.hash || '#/home');
+      setTimeout(() => trackPixelEvent('PageView', { page: window.location.hash || '#/home' }), 0);
     }
+    window.addEventListener('hashchange', hydrateRouteFromHash);
     window.addEventListener('beforeunload', markSessionExit);
   </script>
 </body>
