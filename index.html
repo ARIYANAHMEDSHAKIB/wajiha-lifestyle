@@ -124,7 +124,7 @@
 
     <!-- Full-Width Cover Banner Carousel -->
     <section id="top" class="pt-3 sm:pt-4 pb-4 px-3 sm:px-5 lg:px-6 w-full">
-      <div class="relative w-full h-[360px] sm:h-[480px] lg:h-[560px] rounded-3xl overflow-hidden border border-teal-200/80 shadow-soft bg-gradient-to-br from-[#0B5B56] via-[#0F7C74] to-[#084743]">
+      <div class="relative w-full h-[340px] sm:h-[440px] lg:h-[520px] rounded-3xl overflow-hidden border border-teal-200/80 shadow-soft bg-gradient-to-br from-[#0B5B56] via-[#0F7C74] to-[#084743]">
         <div id="hero-slide-content" class="w-full h-full"></div>
 
         <button type="button" onclick="prevHeroSlide()" aria-label="Previous Banner" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-white text-zinc-900 shadow-lg flex items-center justify-center font-extrabold text-xl transition cursor-pointer">
@@ -138,7 +138,7 @@
       </div>
     </section>
 
-    <!-- Circular Category Badge Strip (Opens Separate Category Page) -->
+    <!-- Circular Category Badge Strip -->
     <section class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div id="circular-category-strip" class="flex items-start justify-start sm:justify-center gap-6 sm:gap-10 overflow-x-auto pb-2 custom-scrollbar"></div>
     </section>
@@ -427,11 +427,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'wajiha_lifestyle_catbanner_v10';
+    const STORAGE_KEY = 'wajiha_lifestyle_fixed_v11';
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
     let currentLang = 'en';
-    let activePageMode = 'home'; // 'home' | 'category' | 'landing' | 'admin'
+    let activePageMode = 'home';
     let activeCategoryPageId = null;
     let activeHeroSlide = 0;
     let activeModalVariantIdx = 0;
@@ -564,7 +564,7 @@
           headline: 'Wajiha Lifestyle Signature 3-Piece & Festive Collection',
           subheadline: 'Handpicked breathable fabrics, fine embroidery & graceful drape with Cash on Delivery across Bangladesh.',
           ctaText: 'Order Now with Cash on Delivery',
-          imageUrl: '9.jpg',
+          imageUrl: '',
           featuredProductId: 'prod-3p-teal',
           highlights: [
             'Premium embroidered 3-piece, 2-piece, 1-piece & co-ord styles',
@@ -576,26 +576,26 @@
           title: 'Welcome to Wajiha Lifestyle',
           subtitle: '3-Piece & Festive Collection — Edit name, photo & offer anytime from Admin Panel.',
           badgeText: '3-Piece Special',
-          imageUrl: '9.jpg'
+          imageUrl: ''
         },
         customHeroCover: '',
         heroSlides: [
           {
-            imageUrl: 'JPG1.jpg',
+            imageUrl: '',
             badge: 'WAJIHA LIFESTYLE • FEATURED 01',
             headline: 'Embroidered 3-Piece & Festive Collection',
             sub: 'Signature Teal, Royal Red, Sapphire Lawn & Co-ords — Cash on Delivery Nationwide',
             cta: 'Shop Collection'
           },
           {
-            imageUrl: 'JPG2.jpg',
+            imageUrl: '',
             badge: 'WAJIHA LIFESTYLE • FEATURED 02',
             headline: 'Royal Festive & Designer Suites',
             sub: 'Handcrafted embroidery & graceful drape across Bangladesh',
             cta: 'Explore Festive Edit'
           },
           {
-            imageUrl: 'JPG3.jpg',
+            imageUrl: '',
             badge: 'WAJIHA LIFESTYLE • FEATURED 03',
             headline: 'Everyday Luxury Lawn & Co-ord Sets',
             sub: 'Breathable comfort with fast nationwide delivery',
@@ -616,7 +616,7 @@
             name: '3-Piece',
             description: 'Embroidered kamiz, salwar & dupatta sets crafted for everyday elegance and festive grace.',
             serial: 1,
-            imageUrl: '9.jpg',
+            imageUrl: '',
             bannerImageUrl: '',
             badgeSvg: createCircleBadgeSvg('#DFF3F1', '#8FD1CA', '#0F7C74', '3-Piece')
           },
@@ -626,7 +626,7 @@
             name: '2-Piece',
             description: 'Breezy two-piece ensembles with matching bottoms for effortless daily wear.',
             serial: 2,
-            imageUrl: 'dress-2.jpg',
+            imageUrl: '',
             bannerImageUrl: '',
             badgeSvg: createCircleBadgeSvg('#E0F2FE', '#BAE6FD', '#0369A1', '2-Piece')
           },
@@ -636,7 +636,7 @@
             name: '1-Piece',
             description: 'Statement tunics, long kurtis & chic single-piece silhouettes.',
             serial: 3,
-            imageUrl: 'dress-3.jpg',
+            imageUrl: '',
             bannerImageUrl: '',
             badgeSvg: createCircleBadgeSvg('#FEF3C7', '#FDE68A', '#B45309', '1-Piece')
           },
@@ -646,7 +646,7 @@
             name: 'Co-ord Set',
             description: 'Modern coordinated top & trouser sets tailored for clean contemporary styling.',
             serial: 4,
-            imageUrl: 'dress-4.jpg',
+            imageUrl: '',
             bannerImageUrl: '',
             badgeSvg: createCircleBadgeSvg('#FCE7F3', '#FBCFE8', '#9D174D', 'Co-ord Set')
           },
@@ -656,7 +656,7 @@
             name: 'Festive Wear',
             description: 'Rich textures, delicate threadwork & occasion-ready outfits for celebrations.',
             serial: 5,
-            imageUrl: 'dress-11.jpg',
+            imageUrl: '',
             bannerImageUrl: '',
             badgeSvg: createCircleBadgeSvg('#EDE9FE', '#DDD6FE', '#5B21B6', 'Festive')
           }
@@ -675,7 +675,7 @@
             upsellId: 'prod-festive-royal',
             upsellOfferText: 'Save ৳200 when bundled!',
             variants: [
-              { colorName: 'Signature Teal', swatchHex: '#0F7C74', size: 'M, L, XL', imageUrl: '9.jpg', svg: createDressSvg('#0F7C74', '#FEF3C7', '3-PIECE 04') }
+              { colorName: 'Signature Teal', swatchHex: '#0F7C74', size: 'M, L, XL', imageUrl: '', svg: createDressSvg('#0F7C74', '#FEF3C7', '3-PIECE 01') }
             ]
           },
           {
@@ -691,389 +691,4 @@
             upsellId: '',
             upsellOfferText: '',
             variants: [
-              { colorName: 'Ivory & Blue', swatchHex: '#3B5998', size: 'M, L, XL', imageUrl: 'dress-1.jpg', svg: createDressSvg('#3B5998', '#F0F9FF', 'IMG 9') }
-            ]
-          },
-          {
-            id: 'prod-extra-7',
-            name: 'White & Navy Embroidered 3-Piece',
-            categoryId: 'cat-3-piece',
-            serial: 3,
-            price: 2490,
-            oldPrice: 2790,
-            stock: 16,
-            soldCount: 20,
-            description: 'Classic white 3-piece with navy floral threadwork.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'White & Navy', swatchHex: '#1E3A8A', size: 'M, L, XL', imageUrl: 'dress-7.jpg', svg: createDressSvg('#1E3A8A', '#F8FAFC', 'DRESS-7') }
-            ]
-          },
-          {
-            id: 'prod-extra-12',
-            name: 'Beige Floral 3-Piece Set',
-            categoryId: 'cat-3-piece',
-            serial: 4,
-            price: 2690,
-            oldPrice: 2990,
-            stock: 14,
-            soldCount: 17,
-            description: 'Embroidered kameez with floral bottom & patterned dupatta.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Beige & Terracotta', swatchHex: '#B45309', size: 'M, L, XL', imageUrl: 'dress-12.jpg', svg: createDressSvg('#B45309', '#FFFBEB', 'DRESS-12') }
-            ]
-          },
-          {
-            id: 'prod-extra-13',
-            name: 'Slate Grey Embroidered 3-Piece',
-            categoryId: 'cat-3-piece',
-            serial: 5,
-            price: 2590,
-            oldPrice: 2890,
-            stock: 15,
-            soldCount: 19,
-            description: 'Slate grey 3-piece set with intricate dark embroidery.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Slate Grey', swatchHex: '#4B5563', size: 'M, L, XL', imageUrl: 'dress-13.jpg', svg: createDressSvg('#4B5563', '#F3F4F6', 'DRESS-13') }
-            ]
-          },
-          {
-            id: 'prod-2p-lawn',
-            name: 'Sapphire Breeze 2-Piece Set',
-            categoryId: 'cat-2-piece',
-            serial: 6,
-            price: 1850,
-            oldPrice: 2100,
-            stock: 30,
-            soldCount: 29,
-            description: 'Lightweight 2-piece set designed for comfortable all-day wear.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Sapphire Blue', swatchHex: '#0284C7', size: 'M, L, XL', imageUrl: 'dress-2.jpg', svg: createDressSvg('#0284C7', '#E0F2FE', '2-PIECE 06') }
-            ]
-          },
-          {
-            id: 'prod-2p-everyday',
-            name: 'Plum Embroidered 2-Piece Set',
-            categoryId: 'cat-2-piece',
-            serial: 7,
-            price: 1790,
-            oldPrice: 2050,
-            stock: 21,
-            soldCount: 31,
-            description: 'Detailed embroidery set suitable for daily outings and comfort.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Deep Plum', swatchHex: '#6B3E6C', size: 'M, L, XL', imageUrl: 'dress-5.jpg', svg: createDressSvg('#6B3E6C', '#FEF9C3', 'DRESS-2') }
-            ]
-          },
-          {
-            id: 'prod-1p-pastel',
-            name: 'Pastel Muse 1-Piece Tunic',
-            categoryId: 'cat-1-piece',
-            serial: 8,
-            price: 1550,
-            oldPrice: 1790,
-            stock: 20,
-            soldCount: 26,
-            description: 'Easy single-piece tunic with soft fall and refined finish.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Deep Teal', swatchHex: '#0B5B56', size: 'M, L, XL', imageUrl: 'dress-3.jpg', svg: createDressSvg('#0B5B56', '#FEF3C7', '1-PIECE 08') }
-            ]
-          },
-          {
-            id: 'prod-1p-classic',
-            name: 'Camel Brown 1-Piece Tunic',
-            categoryId: 'cat-1-piece',
-            serial: 9,
-            price: 1650,
-            oldPrice: 1890,
-            stock: 17,
-            soldCount: 21,
-            description: 'Embroidered outfit with clean cut and comfortable fit.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Camel & Brown', swatchHex: '#5C3A21', size: 'M, L, XL', imageUrl: 'dress-6.jpg', svg: createDressSvg('#5C3A21', '#EDE9FE', 'DRESS-3') }
-            ]
-          },
-          {
-            id: 'prod-coord-botanical',
-            name: 'Botanical Edit Co-ord Set',
-            categoryId: 'cat-coord-set',
-            serial: 10,
-            price: 2150,
-            oldPrice: 2450,
-            stock: 22,
-            soldCount: 37,
-            description: 'Coordinated top & trouser set with clean modern tailoring.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Beige & Collar', swatchHex: '#D6C7B2', size: 'M, L, XL', imageUrl: 'dress-4.jpg', svg: createDressSvg('#D6C7B2', '#F0FDFA', 'DRESS-4') }
-            ]
-          },
-          {
-            id: 'prod-coord-urban',
-            name: 'Floral Black & White Co-ord Set',
-            categoryId: 'cat-coord-set',
-            serial: 11,
-            price: 2290,
-            oldPrice: 2590,
-            stock: 18,
-            soldCount: 24,
-            description: 'Botanical printed top and matching pants for a smart everyday look.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Off-White & Black', swatchHex: '#27272A', size: 'M, L, XL', imageUrl: 'dress-14.jpg', svg: createDressSvg('#27272A', '#CCFBF1', 'DRESS-14') }
-            ]
-          },
-          {
-            id: 'prod-extra-15',
-            name: 'Collar Tunic & Trouser Co-ord Set',
-            categoryId: 'cat-coord-set',
-            serial: 12,
-            price: 2190,
-            oldPrice: 2490,
-            stock: 19,
-            soldCount: 21,
-            description: 'Button-down collar tunic with floral border and relaxed trouser.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Sand & Black', swatchHex: '#3F3F46', size: 'M, L, XL', imageUrl: 'dress-15.jpg', svg: createDressSvg('#3F3F46', '#FAFAFA', 'DRESS-15') }
-            ]
-          },
-          {
-            id: 'prod-festive-royal',
-            name: 'Royal Festive Designer 3-Piece',
-            categoryId: 'cat-festive-wear',
-            serial: 13,
-            price: 3250,
-            oldPrice: 3650,
-            stock: 19,
-            soldCount: 41,
-            description: 'Occasion-ready outfit with detailed motifs and graceful drape.',
-            upsellId: 'prod-2p-lawn',
-            upsellOfferText: 'Add with ৳150 off!',
-            variants: [
-              { colorName: 'Royal Crimson', swatchHex: '#B91C1C', size: 'M, L, XL', imageUrl: 'dress-11.jpg', svg: createDressSvg('#B91C1C', '#FEF3C7', 'DRESS-11') }
-            ]
-          },
-          {
-            id: 'prod-festive-evening',
-            name: 'Rose Motif Festive Ensemble',
-            categoryId: 'cat-festive-wear',
-            serial: 14,
-            price: 3450,
-            oldPrice: 3890,
-            stock: 14,
-            soldCount: 19,
-            description: 'Refined 3-piece outfit crafted for family gatherings and celebrations.',
-            upsellId: '',
-            upsellOfferText: '',
-            variants: [
-              { colorName: 'Beige & Rose', swatchHex: '#C96A7B', size: 'M, L, XL', imageUrl: 'dress-12_2.jpg', svg: createDressSvg('#C96A7B', '#E0F2FE', 'DRESS-1') }
-            ]
-          }
-        ],
-        deliveryZones: [
-          { id: 'dhaka', label: 'Inside Dhaka', charge: 70 },
-          { id: 'sub_dhaka', label: 'Sub-Dhaka (Gazipur, Savar, Narsingdi, Narayanganj)', charge: 100 },
-          { id: 'outside_dhaka', label: 'Outside Dhaka', charge: 120 }
-        ],
-        coupons: [
-          { code: 'WAJIHA10', type: 'percent', value: 10, active: true },
-          { code: 'FLAT200', type: 'fixed', value: 200, active: true },
-          { code: 'FREESHIP', type: 'free_delivery', value: 0, active: true }
-        ],
-        orders: [
-          { id: 'ORD-1041', customerName: 'Sabrina Rahman', phone: '01711000011', districtName: 'Gazipur (Tongi)', total: 2950, status: 'Confirmed' }
-        ],
-        abandonedCheckouts: [],
-        blockedMobiles: ['01900000000'],
-        eventLogs: [],
-        clarity: {
-          projectId: 'CLARITY_WAJIHA_7D',
-          retentionDays: 7,
-          sessions: []
-        },
-        policies: {
-          about: 'Wajiha Lifestyle is a modern women’s fashion house located at TONGI GAGIPUR TONGIBAZAR ANARKOLI ROAD (Contact: 01812829178), specializing in 3-piece, 2-piece, 1-piece, co-ord sets and festive wear.',
-          contact: 'Store Address: TONGI GAGIPUR TONGIBAZAR ANARKOLI ROAD • Hotline & WhatsApp: 01812829178',
-          privacy: 'Your name, phone number and delivery address are used strictly for order confirmation and courier delivery.',
-          terms: 'All orders are shipped via Cash on Delivery subject to stock availability.',
-          dataprotection: 'Customer records are protected with role-based admin controls.',
-          refund: 'Please inspect your parcel upon delivery. Contact 01812829178 within 24 hours for any exchange support.'
-        }
-      };
-    }
-
-    function normalizeAutoSerials(list) {
-      return [...(list || [])]
-        .sort((a, b) => (a.serial || 999) - (b.serial || 999))
-        .map((item, idx) => ({ ...item, serial: idx + 1 }));
-    }
-
-    let state = loadState();
-    let cart = [];
-
-    const activeVisitorSessionId = 'VIS-' + (sessionStorage.getItem('wajiha_vis_sid') || (() => {
-      const id = Math.floor(10000 + Math.random() * 89999);
-      sessionStorage.setItem('wajiha_vis_sid', String(id));
-      return String(id);
-    })());
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const def = getDefaultState();
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(def)); } catch {}
-          return def;
-        }
-        const parsed = JSON.parse(raw);
-        const def = getDefaultState();
-        const merged = {
-          ...def,
-          ...parsed,
-          brand: { ...def.brand, ...(parsed.brand || {}) },
-          landingPage: { ...def.landingPage, ...(parsed.landingPage || {}) },
-          popupConfig: { ...def.popupConfig, ...(parsed.popupConfig || {}) },
-          sectionLabels: { ...def.sectionLabels, ...(parsed.sectionLabels || {}) },
-          policies: { ...def.policies, ...(parsed.policies || {}) },
-          clarity: { ...def.clarity, ...(parsed.clarity || {}) },
-          heroSlides: Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0 ? parsed.heroSlides : def.heroSlides
-        };
-        merged.categories = normalizeAutoSerials(merged.categories).map(c => ({
-          bannerImageUrl: '',
-          ...c
-        }));
-        merged.products = normalizeAutoSerials(merged.products);
-        return merged;
-      } catch {
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      if (_saveTimer) clearTimeout(_saveTimer);
-      _saveTimer = setTimeout(() => {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {}
-      }, 40);
-    }
-
-    function resetDemoState() {
-      state = getDefaultState();
-      cart = [];
-      appliedCoupon = null;
-      pendingHeroCoverData = '';
-      pendingProdUploads = {};
-      pendingCatUploads = {};
-      pendingCatBannerUploads = {};
-      pendingPopupImageData = '';
-      pendingLandingImageData = '';
-      saveState();
-      goHomeView();
-      if (activePageMode === 'admin') {
-        renderAdminPanel();
-      }
-      showToast('Demo data reset to Wajiha Lifestyle defaults!');
-    }
-
-    function pruneOldClaritySessions() {
-      if (!state.clarity || !Array.isArray(state.clarity.sessions)) {
-        state.clarity = { projectId: 'CLARITY_WAJIHA_7D', retentionDays: 7, sessions: [] };
-      }
-      const cutoff = Date.now() - SEVEN_DAYS_MS;
-      state.clarity.sessions = state.clarity.sessions.filter(s => (s.lastSeenAt || s.enteredAt || 0) >= cutoff);
-    }
-
-    function recordClarityActivity(actionLabel, detail = '') {
-      pruneOldClaritySessions();
-      const now = Date.now();
-      let sess = state.clarity.sessions.find(s => s.sessionId === activeVisitorSessionId);
-      if (!sess) {
-        sess = {
-          sessionId: activeVisitorSessionId,
-          enteredAt: now,
-          enteredText: new Date(now).toLocaleString(),
-          lastSeenAt: now,
-          exitedText: 'Active in session',
-          ordered: false,
-          steps: []
-        };
-        state.clarity.sessions.unshift(sess);
-      }
-      sess.lastSeenAt = now;
-      sess.steps.push({
-        time: new Date(now).toLocaleTimeString(),
-        action: actionLabel,
-        detail
-      });
-      if (sess.steps.length > 25) sess.steps = sess.steps.slice(-25);
-      if (actionLabel.toLowerCase().includes('order')) sess.ordered = true;
-      state.clarity.sessions = state.clarity.sessions.slice(0, 60);
-      saveState();
-    }
-
-    function markSessionExit() {
-      pruneOldClaritySessions();
-      const now = Date.now();
-      const sess = state.clarity.sessions.find(s => s.sessionId === activeVisitorSessionId);
-      if (sess) {
-        sess.lastSeenAt = now;
-        sess.exitedText = new Date(now).toLocaleString();
-        sess.steps.push({ time: new Date(now).toLocaleTimeString(), action: 'Left / Switched View', detail: '' });
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-      }
-    }
-
-    function formatBdt(n) {
-      return '৳' + Math.max(0, Math.round(Number(n) || 0)).toLocaleString('en-US');
-    }
-
-    function showToast(msg, type = 'ok') {
-      const box = document.getElementById('toast-container');
-      const div = document.createElement('div');
-      div.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-soft text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 ${type === 'err' ? 'bg-rose-800 text-white' : 'bg-[#0B5B56] text-white border border-teal-400/30'}`;
-      div.innerHTML = `<span>${msg}</span><button type="button" onclick="this.parentElement.remove()" class="font-bold cursor-pointer">✕</button>`;
-      box.appendChild(div);
-      setTimeout(() => div.remove(), 3000);
-    }
-
-    function trackPixelEvent(eventName, payload = {}) {
-      state.eventLogs.unshift({
-        id: 'EVT-' + Math.floor(1000 + Math.random() * 8999),
-        eventName,
-        payload,
-        time: new Date().toLocaleTimeString()
-      });
-      state.eventLogs = state.eventLogs.slice(0, 30);
-      saveState();
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      const enBtn = document.getElementById('lang-en-btn');
-      const bnBtn = document.getElementById('lang-bn-btn');
-      if (enBtn) {
-        enBtn.className = lang === 'en'
-          ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0F7C74] text-white cursor-pointer'
-          : 'px-2 py-0.5 rounded-full text-[11px] font-bold text-[#0B5B56] cursor-pointer';
-      }
-      if (bnBtn) {
-        bnBtn.className = lang === 'bn'
-          ? 'px-2 py-0.
+              { colorName: 'Ivory & Blue', swatchHex: '#3B5
